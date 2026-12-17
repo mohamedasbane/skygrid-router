@@ -1,0 +1,12 @@
+# Simple diamond drone network
+nb_drones: 3
+
+start_hub: launch 0 1 [color=green]
+hub: north 1 0 [color=cyan max_drones=1]
+hub: south 1 2 [color=blue max_drones=1]
+end_hub: goal 2 1 [color=red]
+
+connection: launch-north
+connection: launch-south
+connection: north-goal
+connection: south-goal

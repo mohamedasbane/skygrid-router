@@ -1,0 +1,25 @@
+# Multi-corridor 8-drone stress network
+nb_drones: 8
+
+start_hub: hub_start 0 2 [color=green]
+hub: n1 1 0 [zone=priority color=cyan max_drones=2]
+hub: n2 2 0 [color=cyan max_drones=2]
+hub: m1 1 2 [zone=restricted color=yellow max_drones=2]
+hub: m2 2 2 [color=blue max_drones=2]
+hub: s1 1 4 [color=blue max_drones=2]
+hub: s2 2 4 [zone=priority color=cyan max_drones=2]
+hub: hazard 2 1 [zone=blocked color=red max_drones=1]
+hub: merge 3 2 [color=magenta max_drones=3]
+end_hub: hub_end 4 2 [color=green]
+
+connection: hub_start-n1 [max_link_capacity=2]
+connection: hub_start-m1 [max_link_capacity=2]
+connection: hub_start-s1 [max_link_capacity=2]
+connection: n1-n2 [max_link_capacity=2]
+connection: n1-hazard
+connection: m1-m2 [max_link_capacity=2]
+connection: s1-s2 [max_link_capacity=2]
+connection: n2-merge [max_link_capacity=2]
+connection: m2-merge [max_link_capacity=2]
+connection: s2-merge [max_link_capacity=2]
+connection: merge-hub_end [max_link_capacity=3]

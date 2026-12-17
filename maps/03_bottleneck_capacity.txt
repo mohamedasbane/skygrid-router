@@ -1,0 +1,13 @@
+# Narrow bottleneck testing link and hub capacity scheduling
+nb_drones: 5
+
+start_hub: alpha 0 0 [color=green]
+hub: gate_a 1 0 [color=cyan max_drones=2]
+hub: bridge 2 0 [color=yellow max_drones=1]
+hub: gate_b 3 0 [color=blue max_drones=2]
+end_hub: omega 4 0 [color=magenta]
+
+connection: alpha-gate_a [max_link_capacity=2]
+connection: gate_a-bridge [max_link_capacity=1]
+connection: bridge-gate_b [max_link_capacity=1]
+connection: gate_b-omega [max_link_capacity=2]

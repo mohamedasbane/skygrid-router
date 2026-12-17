@@ -1,0 +1,17 @@
+# Priority corridor vs. restricted airspace (2-turn transit) and blocked zone
+nb_drones: 4
+
+start_hub: base 0 1 [color=green]
+hub: fast_lane 1 0 [zone=priority color=cyan max_drones=1]
+hub: heavy_zone 1 1 [zone=restricted color=yellow max_drones=2]
+hub: no_fly 1 2 [zone=blocked color=red max_drones=1]
+hub: relay 2 1 [color=blue max_drones=2]
+end_hub: depot 3 1 [color=magenta]
+
+connection: base-fast_lane [max_link_capacity=1]
+connection: base-heavy_zone [max_link_capacity=2]
+connection: base-no_fly
+connection: fast_lane-relay
+connection: heavy_zone-relay [max_link_capacity=2]
+connection: no_fly-relay
+connection: relay-depot [max_link_capacity=2]
